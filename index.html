@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE-7 | حلول رقمية احترافية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --blue:#1656E8;
+    --blue-dark:#0D3FB8;
+    --blue-deep:#0B1C3B;
+    --blue-light:#EAF1FF;
+    --blue-light-2:#DCE9FF;
+    --ink:#0B1C3B;
+    --ink-soft:#57647F;
+    --ink-faint:#8592AC;
+    --bg:#F6F8FC;
+    --surface:#FFFFFF;
+    --border:#E3E8F2;
+    --radius-sm:6px;
+    --radius:10px;
+    --radius-lg:16px;
+    --shadow-sm:0 2px 10px rgba(11,28,59,.05);
+    --shadow:0 10px 30px rgba(11,28,59,.08);
+    --shadow-lg:0 20px 50px rgba(11,28,59,.12);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  .num{font-family:'IBM Plex Sans Arabic',sans-serif;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+
+  ::selection{background:var(--blue-light-2);color:var(--blue-dark);}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:15px;
+    padding:13px 26px;border-radius:var(--radius-sm);
+    border:1.5px solid transparent;cursor:pointer;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+    white-space:nowrap;
+  }
+  .btn i{font-size:14px;transition:transform .3s var(--ease);}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(22,86,232,.28);}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,86,232,.36);}
+  .btn-primary:hover i{transform:translateX(-4px);}
+  .btn-outline{background:transparent;color:var(--blue);border-color:var(--border);}
+  .btn-outline:hover{border-color:var(--blue);background:var(--blue-light);transform:translateY(-2px);}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);}
+  .btn-sm{padding:9px 16px;font-size:13.5px;}
+  .btn-block{width:100%;justify-content:center;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:200;
+    background:rgba(246,248,252,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--blue-deep);}
+  .logo-mark{
+    width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;
+    box-shadow:0 6px 14px rgba(22,86,232,.35);
+  }
+  nav.main-nav{display:flex;align-items:center;gap:34px;}
+  nav.main-nav a{
+    position:relative;font-weight:600;font-size:15px;color:var(--ink-soft);
+    padding:8px 0;transition:color .2s var(--ease);
+  }
+  nav.main-nav a::after{
+    content:'';position:absolute;right:0;bottom:0;width:0;height:2px;background:var(--blue);
+    transition:width .3s var(--ease);
+  }
+  nav.main-nav a:hover{color:var(--ink);}
+  nav.main-nav a:hover::after{width:100%;}
+  .header-actions{display:flex;align-items:center;gap:14px;}
+  .icon-link{
+    display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink-soft);
+    transition:color .2s var(--ease);
+  }
+  .icon-link:hover{color:var(--blue);}
+  .cart-btn{
+    position:relative;width:42px;height:42px;border-radius:var(--radius-sm);border:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-soft);
+    transition:all .2s var(--ease);
+  }
+  .cart-btn:hover{border-color:var(--blue);color:var(--blue);}
+  .cart-badge{
+    position:absolute;top:-6px;left:-6px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;
+    width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  }
+  .burger{display:none;width:42px;height:42px;border-radius:var(--radius-sm);border:1.5px solid var(--border);align-items:center;justify-content:center;font-size:18px;color:var(--ink);cursor:pointer;}
+
+  @media (max-width:980px){
+    nav.main-nav{position:fixed;inset:76px 0 0 0;background:var(--surface);flex-direction:column;justify-content:flex-start;
+      padding:30px 24px;gap:0;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s var(--ease);border-top:1px solid var(--border);}
+    nav.main-nav.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+    nav.main-nav a{width:100%;padding:16px 0;border-bottom:1px solid var(--border);}
+    .header-actions .icon-link span, .header-actions .lang-link span{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:90px 0 70px;overflow:hidden;}
+  .hero-bg-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:52px 52px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%, #000 10%, transparent 75%);
+    mask-image:radial-gradient(ellipse 70% 70% at 50% 30%, #000 10%, transparent 75%);
+    opacity:.55;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--blue-light);color:var(--blue-dark);
+    font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:100px;margin-bottom:22px;
+  }
+  .eyebrow i{font-size:12px;}
+  .hero h1{font-size:47px;font-weight:900;line-height:1.28;color:var(--blue-deep);margin-bottom:20px;letter-spacing:-.5px;}
+  .hero h1 span{color:var(--blue);}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);max-width:520px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+  .trust-row{display:flex;gap:26px;flex-wrap:wrap;}
+  .trust-item{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);}
+  .trust-item i{color:var(--blue);font-size:15px;}
+
+  /* hero visual */
+  .hero-visual{position:relative;height:460px;}
+  .chart-line-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9;}
+  .float-card{
+    position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 18px;display:flex;align-items:center;gap:12px;
+    animation:floaty 6s ease-in-out infinite;
+  }
+  .float-card i{font-size:20px;color:var(--blue);}
+  .float-card .fc-title{font-weight:800;font-size:14px;color:var(--ink);}
+  .float-card .fc-sub{font-size:12px;color:var(--ink-faint);}
+  .fc1{top:6%;right:6%;animation-delay:0s;}
+  .fc2{top:38%;right:36%;animation-delay:1.4s;}
+  .fc3{bottom:22%;right:2%;animation-delay:.7s;}
+  .fc4{bottom:2%;right:40%;animation-delay:2.1s;}
+  .fc5{top:14%;left:2%;animation-delay:1s;}
+  .stat-badge{
+    position:absolute;background:var(--blue-deep);color:#fff;border-radius:var(--radius);
+    padding:16px 22px;text-align:center;box-shadow:0 14px 30px rgba(11,28,59,.25);
+    animation:floaty 7s ease-in-out infinite;
+  }
+  .stat-badge .num{font-size:24px;font-weight:900;display:block;}
+  .stat-badge .lbl{font-size:11.5px;color:#B9C7E8;font-weight:600;}
+  .sb1{bottom:6%;left:10%;animation-delay:.3s;}
+  .sb2{top:2%;left:26%;animation-delay:1.8s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+  /* ---------- Section heading ---------- */
+  .sec-head{max-width:640px;margin-bottom:46px;}
+  .sec-head.center{margin-inline:auto;text-align:center;}
+  .sec-eyebrow{color:var(--blue);font-weight:800;font-size:13.5px;letter-spacing:.3px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .sec-head.center .sec-eyebrow{justify-content:center;}
+  .sec-eyebrow::before{content:'';width:22px;height:2px;background:var(--blue);display:inline-block;}
+  .sec-head h2{font-size:34px;font-weight:900;color:var(--blue-deep);margin-bottom:14px;letter-spacing:-.3px;}
+  .sec-head p{color:var(--ink-soft);font-size:15.5px;}
+
+  /* ---------- About ---------- */
+  .about{padding:90px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;}
+  .about-visual{position:relative;}
+  .about-panel{
+    background:linear-gradient(155deg,var(--blue-deep),var(--blue-dark));
+    border-radius:var(--radius-lg);padding:40px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:var(--shadow-lg);
+  }
+  .about-panel::after{
+    content:'';position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:34px 34px;
+  }
+  .about-stat-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .about-stat{padding:18px 0;border-top:1px solid rgba(255,255,255,.15);}
+  .about-stat:nth-child(-n+2){border-top:none;}
+  .about-stat .num{font-size:30px;font-weight:900;display:block;margin-bottom:4px;}
+  .about-stat .lbl{font-size:12.5px;color:#C4D2F0;font-weight:600;}
+  .about-text p{color:var(--ink-soft);font-size:15.5px;margin-bottom:18px;}
+  .about-eyebrow{color:var(--blue);font-weight:800;font-size:13.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .about-eyebrow::before{content:'';width:22px;height:2px;background:var(--blue);display:inline-block;}
+  .about-text h2{font-size:32px;font-weight:900;color:var(--blue-deep);margin-bottom:18px;}
+
+  /* ---------- Services ---------- */
+  .services{padding:90px 0;}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:32px 28px;transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+    position:relative;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue-light-2);}
+  .service-icon{
+    width:52px;height:52px;border-radius:var(--radius-sm);background:var(--blue-light);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;
+    transition:transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease);
+  }
+  .service-card:hover .service-icon{background:var(--blue);color:#fff;transform:rotate(-8deg) scale(1.08);}
+  .service-card h3{font-size:19px;font-weight:800;margin-bottom:10px;color:var(--ink);}
+  .service-card p{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;}
+  .service-link{font-weight:700;font-size:14px;color:var(--blue);display:inline-flex;align-items:center;gap:6px;}
+  .service-link i{font-size:12px;transition:transform .3s var(--ease);}
+  .service-card:hover .service-link i{transform:translateX(-4px);}
+
+  /* ---------- Products ---------- */
+  .products{padding:90px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+  .filter-btn{
+    display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:100px;border:1.5px solid var(--border);
+    background:var(--bg);font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;
+    transition:all .25s var(--ease);
+  }
+  .filter-btn i{font-size:12px;}
+  .filter-btn:hover{border-color:var(--blue);color:var(--blue);}
+  .filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .product-card{
+    background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);display:flex;flex-direction:column;
+  }
+  .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+  .product-img{
+    position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--blue-light);
+  }
+  .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);}
+  .product-card:hover .product-img img{transform:scale(1.06);}
+  .product-tag{
+    position:absolute;top:14px;right:14px;background:rgba(11,28,59,.75);backdrop-filter:blur(6px);color:#fff;
+    font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:100px;display:flex;align-items:center;gap:6px;
+  }
+  .product-body{padding:22px;display:flex;flex-direction:column;flex:1;}
+  .product-body h3{font-size:18px;font-weight:800;margin-bottom:8px;}
+  .product-body p{font-size:14px;color:var(--ink-soft);margin-bottom:16px;flex:1;}
+  .price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:18px;}
+  .price-row .from{font-size:12.5px;color:var(--ink-faint);}
+  .price-row .price{font-size:22px;font-weight:900;color:var(--blue);}
+  .price-row .period{font-size:12.5px;color:var(--ink-faint);}
+  .product-actions{display:flex;gap:10px;}
+  .product-actions .btn{flex:1;justify-content:center;padding:11px 14px;font-size:13.5px;}
+
+  /* ---------- Partners ---------- */
+  .partners{padding:80px 0;}
+  .partners-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .partner-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+    transition:all .3s var(--ease);
+  }
+  .partner-card i{font-size:26px;color:var(--ink-faint);transition:all .3s var(--ease);}
+  .partner-card span{font-size:13px;font-weight:700;color:var(--ink-soft);}
+  .partner-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:var(--shadow);}
+  .partner-card:hover i{color:var(--blue);}
+
+  /* ---------- CTA ---------- */
+  .cta{padding:90px 0;}
+  .cta-box{
+    background:linear-gradient(120deg,var(--blue-deep),var(--blue-dark) 60%, var(--blue));
+    border-radius:var(--radius-lg);padding:64px 40px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-box::before{
+    content:'';position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size:40px 40px;
+    -webkit-mask-image:radial-gradient(ellipse 60% 100% at 50% 50%, #000, transparent 80%);
+  }
+  .cta-box h2{position:relative;z-index:1;font-size:32px;font-weight:900;color:#fff;margin-bottom:14px;}
+  .cta-box p{position:relative;z-index:1;color:#C4D2F0;font-size:15.5px;margin-bottom:32px;}
+  .cta-ctas{position:relative;z-index:1;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .cta-box .btn-outline{color:#fff;border-color:rgba(255,255,255,.35);}
+  .cta-box .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--blue-deep);color:#C4D2F0;padding:70px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .footer-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#fff;margin-bottom:16px;}
+  .footer-col p{font-size:14px;line-height:1.8;max-width:280px;}
+  .footer-col h4{color:#fff;font-weight:800;font-size:15px;margin-bottom:18px;}
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul a{font-size:14px;color:#B9C7E8;transition:color .2s var(--ease);}
+  .footer-col ul a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;text-align:center;font-size:13px;color:#8DA0CB;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.12s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.26s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.33s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.4s;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{height:340px;margin-top:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .partners-grid{grid-template-columns:repeat(3,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .hero h1{font-size:34px;}
+    .services-grid{grid-template-columns:1fr;}
+    .products-grid{grid-template-columns:1fr;}
+    .partners-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;}
+    .about-panel{padding:26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="logo">
+      <span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
+      UAE-7
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#">الرئيسية</a>
+      <a href="#about">عن شركتنا</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#products">منتجاتنا</a>
+      <a href="#">الأخبار</a>
+      <a href="#partners">شركاؤنا</a>
+      <a href="#">تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="icon-link lang-link"><i class="fa-solid fa-globe"></i><span>English</span></a>
+      <a href="#" class="btn btn-outline btn-sm"><i class="fa-regular fa-user"></i><span>إنشاء حساب</span></a>
+      <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-right-to-bracket"></i><span>تسجيل الدخول</span></a>
+      <a href="#" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge">0</span></a>
+      <button class="burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg-canvas">
+    <div class="hero-grid"></div>
+    <!-- Trading / stock market ambient animation -->
+    <svg class="chart-line-svg" viewBox="0 0 1180 460" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="lineFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1656E8" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#1656E8" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#1656E8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polyline id="tickerLine" points="0,300 90,270 170,320 260,230 340,260 430,180 510,210 600,140 690,170 780,110 860,150 950,90 1040,130 1180,80"
+        fill="none" stroke="url(#lineFade)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="candles" opacity=".5"></g>
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i class="fa-solid fa-bolt"></i> حلول رقمية احترافية</span>
+      <h1>كل ما يحتاجه مشروعك الرقمي <span>في مكان واحد</span></h1>
+      <p class="lead">نقدّم روبوتات تيليجرام، خوادم VPS، حلول برمجية وخدمات رقمية تساعدك على تطوير مشروعك وتحقيق نتائج أفضل.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-primary">تصفّح المنتجات <i class="fa-solid fa-arrow-left"></i></a>
+        <a href="#" class="btn btn-ghost">إنشاء حساب</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i> خدمات موثوقة</span>
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i> دعم فني</span>
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i> تسليم سريع</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="float-card fc1"><i class="fa-solid fa-robot"></i><div><div class="fc-title">Telegram Bots</div><div class="fc-sub">حلول أتمتة متطورة</div></div></div>
+      <div class="float-card fc2"><i class="fa-solid fa-server"></i><div><div class="fc-title">VPS</div><div class="fc-sub">استضافة سريعة</div></div></div>
+      <div class="float-card fc3"><i class="fa-solid fa-cloud"></i><div><div class="fc-title">Cloud</div><div class="fc-sub">بنية مرنة</div></div></div>
+      <div class="float-card fc5"><i class="fa-solid fa-gears"></i><div><div class="fc-title">Automation</div><div class="fc-sub">أتمتة ذكية</div></div></div>
+      <div class="stat-badge sb1"><span class="num">24/7</span><span class="lbl">دعم فني</span></div>
+      <div class="stat-badge sb2"><span class="num">100%</span><span class="lbl">حلول رقمية</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="about-panel">
+        <div class="about-stat-grid">
+          <div class="about-stat"><span class="num">+500</span><span class="lbl">عميل نشط</span></div>
+          <div class="about-stat"><span class="num">24/7</span><span class="lbl">دعم فني</span></div>
+          <div class="about-stat"><span class="num">+40</span><span class="lbl">منتج وخدمة</span></div>
+          <div class="about-stat"><span class="num">99.9%</span><span class="lbl">استقرار الخوادم</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="about-eyebrow">عن شركتنا</span>
+      <h2>شريكك في بناء وتطوير مشروعك الرقمي</h2>
+      <p>UAE-7 منصة متخصصة في توفير الخدمات والمنتجات الرقمية للشركات والأفراد، ونساعد عملاءنا على تنفيذ أفكارهم باستخدام حلول سهلة وآمنة وفعّالة.</p>
+      <p>نركّز على تقديم تجربة واضحة بداية من اختيار الخدمة وحتى استلامها، مع دعم فني مستمر وخدمات تناسب احتياجات كل عميل.</p>
+      <a href="#" class="service-link">اعرف المزيد عن شركتنا <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="sec-eyebrow">خدماتنا</span>
+      <h2>حلول رقمية تساعدك على النجاح</h2>
+      <p>اختر الخدمة المناسبة لمشروعك من بين مجموعة من الحلول التقنية المتطورة.</p>
+    </div>
+
+    <div class="services-grid reveal-stagger reveal">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>روبوتات تيليجرام</h3>
+        <p>روبوتات جاهزة أو مخصصة لإدارة المبيعات والطلبات وخدمة العملاء.</p>
+        <a href="#products" class="service-link">استعرض المنتجات <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+        <h3>خوادم VPS</h3>
+        <p>خوادم سريعة ومستقرة لتشغيل المواقع والأنظمة والروبوتات.</p>
+        <a href="#products" class="service-link">استعرض الخوادم <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>تطوير البرمجيات</h3>
+        <p>برمجة مواقع وأنظمة ولوحات تحكم متوافقة مع احتياجات مشروعك.</p>
+        <a href="#" class="service-link">اطلب خدمتك <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+        <h3>الأتمتة والذكاء الاصطناعي</h3>
+        <p>حلول ذكية لتقليل العمل اليدوي وتوفير الوقت وتحسين الأداء.</p>
+        <a href="#" class="service-link">تواصل معنا <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>الأخبار المباشرة Premium</h3>
+        <p>أخبار مباشرة للفوركس والأسهم والعملات الرقمية والأسواق الاقتصادية للمشتركين.</p>
+        <a href="#" class="service-link">اشترك الآن <i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="sec-eyebrow">منتجاتنا</span>
+      <h2>اختر الخدمة المناسبة لك</h2>
+      <p>استعرض المنتجات المتاحة واختر الحل الذي يناسب احتياجاتك.</p>
+    </div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-layer-group"></i> الكل</button>
+      <button class="filter-btn" data-filter="bots"><i class="fa-solid fa-robot"></i> روبوتات</button>
+      <button class="filter-btn" data-filter="vps"><i class="fa-solid fa-server"></i> VPS</button>
+      <button class="filter-btn" data-filter="news"><i class="fa-solid fa-chart-line"></i> الأخبار المباشرة</button>
+    </div>
+
+    <div class="products-grid reveal-stagger reveal">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-cat="bots">
+        <div class="product-img">
+          <!-- IMAGE PLACEHOLDER: ضع رابط صورة روبوت التداول (id=5) هنا -->
+          <img src="IMAGE_URL_PRODUCT_5" alt="روبوت تداول الى">
+          <span class="product-tag"><i class="fa-solid fa-robot"></i> روبوت تيليجرام</span>
+        </div>
+        <div class="product-body">
+          <h3>روبوت تداول الى</h3>
+          <p>بوت تداول جاهز للربط والتشغيل الفوري على حسابك.</p>
+          <div class="price-row"><span class="from">يبدأ من</span><span class="price num">1,000.52$</span><span class="period">/ سنوي</span></div>
+          <div class="product-actions">
+            <a href="#" class="btn btn-outline">التفاصيل</a>
+            <a href="#" class="btn btn-primary">اطلب الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-cat="bots">
+        <div class="product-img">
+          <!-- IMAGE PLACEHOLDER: ضع رابط صورة روبوت التداول (id=4) هنا -->
+          <img src="IMAGE_URL_PRODUCT_4" alt="روبوت تداول الى">
+          <span class="product-tag"><i class="fa-solid fa-robot"></i> روبوت تيليجرام</span>
+        </div>
+        <div class="product-body">
+          <h3>روبوت تداول الى</h3>
+          <p>بوت تداول جاهز للربط والتشغيل الفوري على حسابك.</p>
+          <div class="price-row"><span class="from">يبدأ من</span><span class="price num">1,000.52$</span><span class="period">/ سنوي</span></div>
+          <div class="product-actions">
+            <a href="#" class="btn btn-outline">التفاصيل</a>
+            <a href="#" class="btn btn-primary">اطلب الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-cat="vps">
+        <div class="product-img">
+          <!-- IMAGE PLACEHOLDER: ضع رابط صورة السيرفر VPS (id=3) هنا -->
+          <img src="IMAGE_URL_PRODUCT_3" alt="VPS">
+          <span class="product-tag"><i class="fa-solid fa-server"></i> استضافة VPS</span>
+        </div>
+        <div class="product-body">
+          <h3>VPS</h3>
+          <p>سيرفر مناسب لتشغيل بوت واحد أو مشروع صغير.</p>
+          <div class="price-row"><span class="from">يبدأ من</span><span class="price num">8.00$</span><span class="period">/ شهري</span></div>
+          <div class="product-actions">
+            <a href="#" class="btn btn-outline">التفاصيل</a>
+            <a href="#" class="btn btn-primary">اطلب الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-cat="bots">
+        <div class="product-img">
+          <!-- IMAGE PLACEHOLDER: ضع رابط صورة بوت التسويق (id=2) هنا -->
+          <img src="IMAGE_URL_PRODUCT_2" alt="بوت التسويق والإرسال">
+          <span class="product-tag"><i class="fa-solid fa-bullhorn"></i> روبوت تيليجرام</span>
+        </div>
+        <div class="product-body">
+          <h3>بوت التسويق والإرسال</h3>
+          <p>إرسال الإعلانات والإشعارات للعملاء بطريقة منظمة.</p>
+          <div class="price-row"><span class="from">يبدأ من</span><span class="price num">15.00$</span><span class="period">/ شهري</span></div>
+          <div class="product-actions">
+            <a href="#" class="btn btn-outline">التفاصيل</a>
+            <a href="#" class="btn btn-primary">اطلب الآن</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-cat="bots">
+        <div class="product-img">
+          <!-- IMAGE PLACEHOLDER: ضع رابط صورة روبوت التداول الآلي (id=1) هنا -->
+          <img src="IMAGE_URL_PRODUCT_1" alt="روبوت تداول آلي">
+          <span class="product-tag"><i class="fa-solid fa-robot"></i> روبوت تيليجرام</span>
+        </div>
+        <div class="product-body">
+          <h3>روبوت تداول آلي</h3>
+          <p>بوت احترافي للتداول يعمل بشكل تلقائي على مدار الساعة.</p>
+          <div class="price-row"><span class="from">يبدأ من</span><span class="price num">10.00$</span><span class="period">/ شهري</span></div>
+          <div class="product-actions">
+            <a href="#" class="btn btn-outline">التفاصيل</a>
+            <a href="#" class="btn btn-primary">اطلب الآن</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="sec-eyebrow">شركاؤنا</span>
+      <h2>نعمل مع أفضل مزوّدي الخدمات</h2>
+      <p>نعتمد على تقنيات ومنصات موثوقة لتقديم أفضل تجربة ممكنة لعملائنا.</p>
+    </div>
+    <div class="partners-grid reveal-stagger reveal">
+      <div class="partner-card"><i class="fa-solid fa-cloud"></i><span>Cloud Services</span></div>
+      <div class="partner-card"><i class="fa-brands fa-telegram"></i><span>Telegram</span></div>
+      <div class="partner-card"><i class="fa-solid fa-server"></i><span>VPS Hosting</span></div>
+      <div class="partner-card"><i class="fa-solid fa-microchip"></i><span>AI Technology</span></div>
+      <div class="partner-card"><i class="fa-solid fa-lock"></i><span>Secure Payments</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>هل أنت مستعد لتطوير مشروعك؟</h2>
+      <p>أنشئ حسابك واستعرض جميع المنتجات والخدمات المتاحة.</p>
+      <div class="cta-ctas">
+        <a href="#" class="btn btn-primary">إنشاء حساب <i class="fa-solid fa-arrow-left"></i></a>
+        <a href="#" class="btn btn-outline">تسجيل الدخول</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-mark"><i class="fa-solid fa-bolt"></i></span> UAE-7</div>
+        <p>منصة متخصصة في الحلول والمنتجات الرقمية وخدمات البرمجة والخوادم.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#about">عن شركتنا</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#products">منتجاتنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>الحساب</h4>
+        <ul>
+          <li><a href="#">تسجيل الدخول</a></li>
+          <li><a href="#">إنشاء حساب</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>الدعم</h4>
+        <ul>
+          <li><a href="#">تواصل معنا</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">جميع الحقوق محفوظة © 2026 UAE-7</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+    burger.innerHTML = mainNav.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    burger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Product filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productCards = document.querySelectorAll('.product-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      productCards.forEach(card => {
+        const show = f === 'all' || card.dataset.cat === f;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Ambient trading ticker animation (subtle background)
+  (function(){
+    const line = document.getElementById('tickerLine');
+    const candlesGroup = document.getElementById('candles');
+    if (!line) return;
+    const len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+
+    let progress = 0;
+    function animateLine(){
+      progress += 2.2;
+      if (progress > len) progress = 0;
+      line.style.strokeDashoffset = len - progress;
+      requestAnimationFrame(animateLine);
+    }
+    animateLine();
+
+    // faint candlesticks rising along the bottom of the hero
+    const count = 26;
+    for (let i = 0; i < count; i++){
+      const x = (i / count) * 1180 + 10;
+      const h = 20 + Math.random() * 60;
+      const up = Math.random() > 0.45;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('width', 6);
+      rect.setAttribute('y', 460 - h);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', 1.5);
+      rect.setAttribute('fill', up ? '#1656E8' : '#8592AC');
+      rect.setAttribute('opacity', '0.10');
+      rect.style.transformOrigin = 'bottom';
+      rect.style.animation = `candlePulse ${3 + Math.random()*3}s ease-in-out ${Math.random()*3}s infinite`;
+      candlesGroup.appendChild(rect);
+    }
+    const styleTag = document.createElement('style');
+    styleTag.textContent = `@keyframes candlePulse{0%,100%{transform:scaleY(1);opacity:.10;}50%{transform:scaleY(1.25);opacity:.22;}}`;
+    document.head.appendChild(styleTag);
+  })();
+</script>
+
+</body>
+</html>
