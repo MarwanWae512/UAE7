@@ -28,14 +28,15 @@
     --shadow-lg:0 20px 50px rgba(11,28,59,.12);
     --ease:cubic-bezier(.22,1,.36,1);
   }
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{
     font-family:'Tajawal',sans-serif;
     background:var(--bg);
     color:var(--ink);
     line-height:1.7;
     overflow-x:hidden;
+    width:100%;
   }
   .num{font-family:'IBM Plex Sans Arabic',sans-serif;}
   img{display:block;max-width:100%;}
@@ -85,7 +86,9 @@
     display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;
     box-shadow:0 6px 14px rgba(22,86,232,.35);
   }
-  nav.main-nav{display:flex;align-items:center;gap:34px;}
+  nav.main-nav{display:flex;align-items:center;}
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .nav-mobile-actions{display:none;}
   nav.main-nav a{
     position:relative;font-weight:600;font-size:15px;color:var(--ink-soft);
     padding:8px 0;transition:color .2s var(--ease);
@@ -115,13 +118,33 @@
   .burger{display:none;width:42px;height:42px;border-radius:var(--radius-sm);border:1.5px solid var(--border);align-items:center;justify-content:center;font-size:18px;color:var(--ink);cursor:pointer;}
 
   @media (max-width:980px){
-    nav.main-nav{position:fixed;inset:76px 0 0 0;background:var(--surface);flex-direction:column;justify-content:flex-start;
-      padding:30px 24px;gap:0;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s var(--ease);border-top:1px solid var(--border);}
-    nav.main-nav.open{transform:translateY(0);opacity:1;pointer-events:auto;}
-    nav.main-nav a{width:100%;padding:16px 0;border-bottom:1px solid var(--border);}
-    .header-actions .icon-link span, .header-actions .lang-link span{display:none;}
-    .burger{display:flex;}
+    .nav-wrap{height:68px;}
+    header{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;}
+    .logo{white-space:nowrap;flex-shrink:0;font-size:19px;}
+    nav.main-nav{
+      position:fixed;top:68px;right:0;left:0;bottom:0;
+      background:#FFFFFF;opacity:1;
+      flex-direction:column;justify-content:flex-start;align-items:stretch;
+      padding:28px 22px;gap:0;overflow-y:auto;
+      box-shadow:0 24px 48px rgba(11,28,59,.18);
+      border-top:1px solid var(--border);
+      z-index:999;
+      clip-path:inset(0 0 100% 0);
+      transition:clip-path .38s var(--ease);
+    }
+    nav.main-nav.open{clip-path:inset(0 0 0 0);}
+    .nav-links{flex-direction:column;align-items:stretch;gap:0;width:100%;}
+    nav.main-nav a{width:100%;padding:17px 4px;border-bottom:1px solid var(--border);font-size:16px;color:var(--ink);}
+    .nav-mobile-actions{
+      display:flex;flex-direction:column;gap:12px;width:100%;
+      margin-top:22px;padding-top:22px;border-top:1px solid var(--border);
+    }
+    .nav-mobile-actions .icon-link{justify-content:center;padding:8px 0;color:var(--ink-soft);font-size:14.5px;}
+    .header-actions{gap:8px;}
+    .header-actions .lang-link, .header-actions .btn-outline, .header-actions .btn-primary{display:none;}
+    .burger{display:flex;flex-shrink:0;}
   }
+  body.nav-open{overflow:hidden;}
 
   /* ---------- Hero ---------- */
   .hero{padding:90px 0 70px;overflow:hidden;}
@@ -324,21 +347,59 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:980px){
-    .hero-inner{grid-template-columns:1fr;}
-    .hero-visual{height:340px;margin-top:20px;}
-    .about-grid{grid-template-columns:1fr;}
-    .services-grid{grid-template-columns:repeat(2,1fr);}
-    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .container{padding:0 18px;}
+    .hero{padding:44px 0 50px;}
+    .hero-inner{grid-template-columns:1fr;gap:36px;}
+    .hero h1{font-size:36px;}
+    .hero p.lead{font-size:15.5px;}
+    .hero-ctas{gap:12px;}
+    .hero-ctas .btn{flex:1;justify-content:center;}
+    .trust-row{gap:16px;row-gap:10px;}
+    .hero-visual{height:300px;margin-top:10px;}
+    .float-card{padding:11px 14px;gap:9px;}
+    .float-card .fc-title{font-size:12.5px;}
+    .float-card .fc-sub{font-size:10.5px;}
+    .stat-badge{padding:12px 16px;}
+    .stat-badge .num{font-size:19px;}
+    .about{padding:60px 0;}
+    .about-grid{grid-template-columns:1fr;gap:36px;}
+    .about-text h2{font-size:26px;}
+    .services{padding:60px 0;}
+    .sec-head h2{font-size:27px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);gap:16px;}
+    .products{padding:60px 0;}
+    .products-grid{grid-template-columns:repeat(2,1fr);gap:16px;}
+    .partners{padding:56px 0;}
     .partners-grid{grid-template-columns:repeat(3,1fr);}
-    .footer-grid{grid-template-columns:1fr 1fr;}
+    .cta{padding:56px 0;}
+    .cta-box{padding:44px 24px;}
+    .cta-box h2{font-size:25px;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px;}
   }
   @media (max-width:640px){
-    .hero h1{font-size:34px;}
+    .hero h1{font-size:29px;}
+    .fc4, .sb2{display:none;}
+    .hero-visual{height:250px;}
+    .about-stat-grid{gap:16px;}
+    .about-stat .num{font-size:24px;}
     .services-grid{grid-template-columns:1fr;}
+    .service-card{padding:26px 22px;}
+    .filter-row{gap:8px;}
+    .filter-btn{padding:9px 14px;font-size:12.5px;}
     .products-grid{grid-template-columns:1fr;}
+    .product-actions{flex-direction:column;}
     .partners-grid{grid-template-columns:repeat(2,1fr);}
-    .footer-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:34px;}
+    .footer-col p{max-width:100%;}
     .about-panel{padding:26px;}
+    .cta-box h2{font-size:22px;}
+    .cta-ctas{flex-direction:column;}
+    .cta-ctas .btn{width:100%;}
+  }
+  @media (max-width:400px){
+    .header-actions{gap:6px;}
+    .cart-btn, .burger{width:38px;height:38px;}
+    .logo{font-size:17px;}
   }
 </style>
 </head>
@@ -353,13 +414,20 @@
     </a>
 
     <nav class="main-nav" id="mainNav">
-      <a href="#">الرئيسية</a>
-      <a href="#about">عن شركتنا</a>
-      <a href="#services">خدماتنا</a>
-      <a href="#products">منتجاتنا</a>
-      <a href="#">الأخبار</a>
-      <a href="#partners">شركاؤنا</a>
-      <a href="#">تواصل معنا</a>
+      <div class="nav-links">
+        <a href="#">الرئيسية</a>
+        <a href="#about">عن شركتنا</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#">الأخبار</a>
+        <a href="#partners">شركاؤنا</a>
+        <a href="#">تواصل معنا</a>
+      </div>
+      <div class="nav-mobile-actions">
+        <a href="#" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i><span>تسجيل الدخول</span></a>
+        <a href="#" class="btn btn-outline btn-block"><i class="fa-regular fa-user"></i><span>إنشاء حساب</span></a>
+        <a href="#" class="icon-link lang-link"><i class="fa-solid fa-globe"></i><span>English</span></a>
+      </div>
     </nav>
 
     <div class="header-actions">
@@ -670,11 +738,13 @@
   const burger = document.getElementById('burgerBtn');
   const mainNav = document.getElementById('mainNav');
   burger.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
-    burger.innerHTML = mainNav.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    const isOpen = mainNav.classList.toggle('open');
+    document.body.classList.toggle('nav-open', isOpen);
+    burger.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
   });
   mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     mainNav.classList.remove('open');
+    document.body.classList.remove('nav-open');
     burger.innerHTML = '<i class="fa-solid fa-bars"></i>';
   }));
 
